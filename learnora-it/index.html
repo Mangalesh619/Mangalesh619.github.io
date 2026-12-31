@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Learnora IT — AI Courses</title><link rel="icon" id="favicon"><meta property="og:title" content="Learnora IT — AI Courses"><meta name="twitter:card" content="summary"><meta name="description" content="Learnora IT: AI Engineer, .NET AI Engineer and Forward Deployed Engineer courses, taught teach-first in simple English and Tanglish.">
+<style>
+:root{--bg:#faf6ee;--card:#fff;--navy:#111c3d;--vi:#6a3fd0;--teal:#0d7a6c;--line:#e6ddcc;--mut:#5d6480}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.6 system-ui,"Segoe UI",sans-serif}
+a{color:var(--vi)}h1,h2,h3{line-height:1.2;margin:0 0 12px}h1{font-size:clamp(34px,7vw,62px);letter-spacing:-.03em}h2{font-size:clamp(24px,4vw,34px)}
+header{position:sticky;top:0;z-index:5;background:var(--navy);padding:10px 16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header a{color:#fff;text-decoration:none}header b{font-size:22px;margin-right:auto}
+main,footer{max-width:1040px;margin:auto;padding:16px}section{margin:48px 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card i{height:6px;border-radius:6px;background:var(--c)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 18px;background:var(--vi);color:#fff;font:600 15px system-ui;text-decoration:none;cursor:pointer;text-align:center}
+.alt{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.price{font-size:28px;font-weight:800}s,.mut{color:var(--mut)}
+.dark{background:var(--navy);color:#fff;border-radius:20px;padding:28px}.dark .mut{color:#c9cdeb}
+table{width:100%;border-collapse:collapse;background:var(--card)}td,th{border:1px solid var(--line);padding:9px;text-align:left}
+.scroll{overflow-x:auto}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+form,.narrow{max-width:460px;margin:32px auto}label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:16px system-ui}
+.msg{color:#a8261d;min-height:1.6em}.test{background:#fff1c2;border:2px dashed #b98500;border-radius:10px;padding:10px;font-weight:700}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style></head><body>
+<header><img class="brand-logo" alt="Learnora IT logo" style="width:42px;height:42px;border-radius:12px;object-fit:cover"><b>Learnora IT</b><a href="#home">Home</a><a href="#courses">Courses</a><a href="#faq">FAQ</a><span id="nav"></span></header>
+<main id="app"><noscript>Please turn on JavaScript to use Learnora.</noscript></main>
+<footer class="mut"><hr><img class="brand-logo" alt="Learnora IT logo" style="width:36px;height:36px;border-radius:9px;object-fit:cover;vertical-align:middle"> Learnora IT by Learnora Apps Pvt Ltd<br><a href="mailto:learnoraappspvtltd@gmail.com">learnoraappspvtltd@gmail.com</a> · @learnora.it</footer>
+<script>
+/* Firebase learnora-apps: RTDB Singapore set. Add web apiKey + enable Email/Password Auth in Firebase console to switch cloud accounts on (LIVE). Until then accounts are browser-local. Before real payments only a server may write purchases after gateway verification. */
+const FIREBASE={apiKey:"PASTE_API_KEY",databaseURL:"https://learnora-apps-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"learnora-apps"};
+/* Optional: put each course file's link in url. A static file link is NOT protected. */
+const C=[
+{id:'ai',name:'AI Engineer',c:'#6a3fd0',sub:173,qa:108,url:'courses/ai.enc.json',who:'Developers and freshers who want to build AI products.',t:["The AI Engineer Role & Map", "Programming for AI: Python, APIs, Git", "Maths & Statistics You Actually Need", "Data & SQL for AI", "Machine Learning Fundamentals", "Deep Learning & Neural Networks", "NLP & The Transformer", "Tokens, Context & Generation Controls", "Prompt & Context Engineering", "Building with LLM APIs", "Embeddings & Vector Databases", "RAG Ingestion: Parsing & Chunking", "RAG Retrieval & Answering", "RAG Evaluation & Debugging", "Tool Calling & Function Design", "Agent Patterns, Memory & State", "Multi-Agent Systems & MCP", "Fine-Tuning, LoRA & Open Models", "Evaluation & Observability", "Security, Guardrails & Privacy", "LLMOps: Deploy, Scale, Cost, Latency", "Multimodal AI: Vision, Voice, Documents", "AI System Design", "Capstone, Portfolio & Interview Launch"]},
+{id:'dotnet',name:'.NET AI Engineer',c:'#0d7a6c',sub:144,qa:108,url:'courses/dotnet.enc.json',who:'C# and .NET developers adding AI to their apps.',t:["The .NET AI Landscape: Where You Fit", "Setup: Accounts, Keys, Costs and Safe Local Development", "Microsoft.Extensions.AI and Semantic Kernel Foundations", "Prompt Engineering for Developers", "Chat Completions and Streaming in C#", "Structured Output: JSON You Can Trust", "Function and Tool Calling in C#", "Embeddings and Chunking for RAG", "Vector Stores in .NET: Azure AI Search, Qdrant, pgvector and EF Core", "Retrieval Quality: Hybrid Search, Reranking and Citations", "Ingestion Pipelines and RAG Evaluation", "Agent Patterns: Planning, ReAct, Memory and State", "Semantic Kernel Agents and the Agent Framework", "MCP in C#: Tools as a Protocol", "Multi-Agent Patterns and Human-in-the-Loop", "Production AI APIs with ASP.NET Core", "Async AI: Azure Functions, Queues and RabbitMQ", "Cost, Latency, Caching and Observability", "Guardrails, Security, Testing, Evals and CI/CD", "Project 1: Document Chatbot (Production RAG)", "Project 2: Bug and RCA Agent", "Project 3: Business Copilots — Invoices, Support and SQL Data", "Portfolio and Resume Positioning for .NET AI Roles", "Interview Preparation and Freelance Packaging"]},
+{id:'fde',name:'Forward Deployed Engineer',c:'#c2571a',sub:150,qa:110,url:'courses/fde.enc.json',who:'Engineers who want to solve customer problems with AI.',t:["What a Forward Deployed Engineer Actually Does", "FDE vs Software Engineer, Solutions, Consulting and PM", "Success Metrics, Adoption and the Economics of a Pilot", "Stakeholder Mapping and Reading a Customer Organisation", "Discovery Interviews and Problem Framing", "Success Criteria, POC Design and Estimation", "Saying No, Scope Control and Trade-off Conversations", "LLM APIs, Prompting and Structured Outputs for Client Demos", "RAG Quick Builds That Survive Real Documents", "Agents, Tool Calling and MCP in Customer Systems", "Evaluation in Days: Golden Sets, Scoring and Failure Analysis", "Prototype to Pilot: Engineering for the Second Week", "Backend Foundations for FDEs: Python, APIs and the .NET Bridge", "REST APIs, Webhooks and Enterprise Integration Patterns", "Authentication: SSO, OAuth, API Keys and Permissions", "SQL, Data Pipelines and Messy Enterprise Data", "Security, Compliance, VPC and On-Prem Constraints", "Cloud Deployment, Docker and CI/CD in Customer Environments", "Observability, Cost, Latency and Reliability for AI Systems", "Incidents, SLAs, Support and Handover Runbooks", "Demos That Land and Executive Updates", "Pushback, Difficult Rooms and Expectation Repair", "Documentation, Product Feedback and Working with Sales and PM", "FDE Interview Loops: Coding, System Design and Technical Depth", "Customer Simulation, Portfolio Projects and Your 30-60-90 Plan"]}];
+const PRICE=199,WAS=399;
+const LIVE=FIREBASE.apiKey!=='PASTE_API_KEY'&&/learnora-apps.*(firebasedatabase\.app)/.test(FIREBASE.databaseURL);
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let ses=get('ln_session',null),seq=0;
+
+async function api(url,body,method='POST'){
+ const r=await fetch(url,body===undefined?{}:{method,body:JSON.stringify(body)}),j=await r.json();
+ if(!r.ok)throw Error(j.error?.message||j.error||'Request failed');return j;
+}
+const auth=(a,b)=>api(`https://identitytoolkit.googleapis.com/v1/accounts:${a}?key=${FIREBASE.apiKey}`,{...b,returnSecureToken:true});
+async function db(path,body,method){
+ if(ses&&Date.now()>ses.exp){
+  const t=await api('https://securetoken.googleapis.com/v1/token?key='+FIREBASE.apiKey,{grant_type:'refresh_token',refresh_token:ses.refresh});
+  ses={...ses,token:t.id_token,refresh:t.refresh_token,exp:Date.now()+3500000};put('ln_session',ses);
+ }
+ return api(`${FIREBASE.databaseURL.replace(/\/$/,'')}/${path}.json${ses?'?auth='+ses.token:''}`,body,method);
+}
+async function hash(pw,salt){
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:100000},k,256);
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function signup({name,email,mobile,password}){
+ email=email.trim().toLowerCase();const profile={name:name.trim(),email,mobile:mobile.trim()};
+ if(LIVE){
+  const a=await auth('signUp',{email,password});
+  ses={uid:a.localId,token:a.idToken,refresh:a.refreshToken,exp:Date.now()+3500000};put('ln_session',ses);
+  await db('users/'+ses.uid,profile,'PATCH');
+  db('stats/learners',{'.sv':{increment:1}},'PUT').catch(()=>{});
+ }else{
+  const u=get('ln_users',{});if(u[email])throw Error('EMAIL_EXISTS');
+  const salt=crypto.randomUUID?crypto.randomUUID():String(Math.random());
+  u[email]={...profile,salt,hash:await hash(password,salt),purchases:{}};put('ln_users',u);
+  ses={uid:email};put('ln_session',ses);
+ }
+}
+async function login({email,password}){
+ email=email.trim().toLowerCase();
+ if(LIVE){const a=await auth('signInWithPassword',{email,password});ses={uid:a.localId,token:a.idToken,refresh:a.refreshToken,exp:Date.now()+3500000}}
+ else{const u=get('ln_users',{})[email];if(!u||await hash(password,u.salt)!==u.hash)throw Error('INVALID_LOGIN_CREDENTIALS');ses={uid:email}}
+ put('ln_session',ses);
+}
+/* Ownership is re-read on every call, never cached */
+async function me(){if(!ses)return null;const u=LIVE?await db('users/'+ses.uid):get('ln_users',{})[ses.uid];return u?{...u,purchases:u.purchases||{}}:null}
+async function buy(ids){
+ const rec={mode:'TEST',amount:PRICE,orderId:'TEST-'+Date.now(),at:new Date().toISOString()},add=Object.fromEntries(ids.map(i=>[i,rec]));
+ if(LIVE)await db(`users/${ses.uid}/purchases`,add,'PATCH');
+ else{const u=get('ln_users',{});Object.assign(u[ses.uid].purchases,add);put('ln_users',u)}
+}
+const logout=()=>{ses=null;localStorage.removeItem('ln_session');location.hash='home';render()};
+const ERR={INVALID_LOGIN_CREDENTIALS:'Wrong email or password.',INVALID_PASSWORD:'Wrong email or password.',EMAIL_NOT_FOUND:'Wrong email or password.',EMAIL_EXISTS:'This email already has an account. Please log in.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many attempts. Try again later.'};
+const why=e=>ERR[e.message.split(' ')[0]]||'Could not complete this. Check your connection and try again. ('+e.message+')';
+
+const price=`<div><span class="price">₹${PRICE}</span> <s>₹${WAS}</s></div>`;
+const card=(c,own)=>`<article class="card" style="--c:${c.c}"><i></i><h3>${c.name}</h3><p>${c.who}</p><p class="mut">${c.t.length} topics · ${c.sub} sub-lessons · ${c.qa} Q&A</p>${own?'<b>✓ Owned</b>':price}<a class="btn alt" href="#course/${c.id}">View syllabus</a><a class="btn" href="#${own?'learn':'checkout'}/${c.id}">${own?'Open course':'Buy course'}</a></article>`;
+const bundle=own=>{const n=C.filter(c=>!own[c.id]).length;return n?`<section class="dark"><h2>All 3 courses bundle</h2><p class="mut">All three show in your profile after purchase.${n<3?' You pay only for courses you do not own.':''}</p><p class="price">₹${n*PRICE}</p><a class="btn" href="#checkout/all">Buy ${n==3?'all 3 courses':'remaining courses'}</a></section>`:''};
+
+function home(own){return `<section><h1>Learn IT skills the teach-first way</h1><p>Simple English and Tanglish style lessons. First purinjukkonga, then practise, then answer interview questions.</p><a class="btn" href="#courses">See the 3 courses</a></section>
+<section class="dark"><div class="grid"><div><div class="price">3</div><div class="mut">Courses</div></div><div><div class="price">73</div><div class="mut">Topics</div></div><div><div class="price">467</div><div class="mut">Sub-lessons</div></div><div><div class="price">326</div><div class="mut">Interview Q&A</div></div></div></section>
+<section><h2>About Learnora</h2><p>Learnora by Learnora Apps Pvt Ltd makes IT courses for people who want clear explanations: one idea at a time, a real example, then practice.</p></section>
+<section><h2>Your success story can start small</h2><div class="grid"><div class="card"><h3>Understand</h3><p>Pick one topic. Explain it in your own words.</p></div><div class="card"><h3>Build</h3><p>Try the practice task and keep your work.</p></div><div class="card"><h3>Speak</h3><p>Answer the Q&A aloud, like in an interview.</p></div></div><p class="mut">We will share learner stories only when real learners give permission.</p></section>
+<section id="courses"><h2>Courses</h2><div class="grid">${C.map(c=>card(c,own[c.id])).join('')}</div></section>${bundle(own)}
+<section><h2>Compare</h2><div class="scroll"><table><tr><th></th>${C.map(c=>`<th>${c.name}</th>`).join('')}</tr>${[['Best for','who'],['Topics','t'],['Sub-lessons','sub'],['Q&A','qa']].map(([l,k])=>`<tr><th>${l}</th>${C.map(c=>`<td>${k=='t'?c.t.length:c[k]}</td>`).join('')}</tr>`).join('')}<tr><th>Price</th>${C.map(()=>`<td>₹${PRICE}</td>`).join('')}</tr></table></div></section>
+<section id="faq"><h2>FAQ</h2>${[['Can I see the syllabus before paying?','Yes. Every course has a free topic list. Full lessons need a purchase.'],['Is payment real right now?','Not yet. Online payment is being set up; checkout currently runs in test mode and collects no money. To buy now, DM @learnora.it on Instagram.'],['I bought one course. What can I open?','Only that course. The others stay locked until you buy them.'],['Which language is used?','Simple English by default, with a Tanglish teaching style.'],['How do I get help?','Email learnoraappspvtltd@gmail.com.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`}
+
+const field=(n,l,type,extra='')=>`<label for="${n}">${l}</label><input id="${n}" name="${n}" type="${type}" required ${extra}>`;
+const form=up=>`<form id="f"><h2>${up?'Create your account':'Log in'}</h2>${up?field('name','Name','text','autocomplete="name"'):''}${field('email','Email','email','autocomplete="email"')}${up?field('mobile','Mobile number','tel','pattern="[+]?[0-9]{10,13}" title="10 to 13 digits"'):''}${field('password','Password','password',`minlength="6" autocomplete="${up?'new':'current'}-password"`)}<p class="msg" role="alert"></p><button class="btn">${up?'Sign up':'Log in'}</button><p>${up?'Have an account? <a href="#login">Log in</a>':'New here? <a href="#signup">Sign up</a>'}</p>${LIVE?'':'<p class="mut">Account indha browser-la save aagum. Cloud account seekiram varum.</p>'}</form>`;
+
+async function openCourse(c){
+ const j=await(await fetch(c.url)).json();
+ const b64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(['Learnora','-IT-','2027','-courses'].join('')),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.s),iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.i)},key,b64(j.d));
+ const fr=$('#viewer');if(!fr)return;fr.srcdoc=new TextDecoder().decode(pt);
+ const m=$('#loadmsg');if(m)m.remove();
+}
+async function render(){
+ const id=++seq,app=$('#app');let[page,arg]=location.hash.slice(1).split('/'),user=null;
+ try{user=await me()}catch(e){if(['profile','learn','checkout'].includes(page)){app.innerHTML=`<p class="msg">${esc(why(e))}</p><button class="btn" onclick="logout()">Log in again</button>`;return}}
+ if(id!==seq)return;
+ const own=user?.purchases||{},c=C.find(x=>x.id===arg);
+ $('#nav').innerHTML=ses?'<a href="#profile">My profile</a> &nbsp; <a href="#home" onclick="logout()">Log out</a>':'<a href="#login">Log in</a> &nbsp; <a href="#signup">Sign up</a>';
+ if(['profile','learn','checkout'].includes(page)&&!user){put('ln_next',location.hash);page='login'}
+ if(page=='login'||page=='signup'){
+  app.innerHTML=form(page=='signup');
+  $('#f').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+   try{await(page=='signup'?signup:login)(Object.fromEntries(new FormData(e.target)));const n=get('ln_next','#profile');localStorage.removeItem('ln_next');location.hash=n;render()}
+   catch(x){$('.msg').textContent=why(x);b.disabled=false}};
+ }else if(page=='profile'){
+  const mine=C.filter(x=>own[x.id]),locked=C.filter(x=>!own[x.id]);
+  app.innerHTML=`<h2>Hi ${esc(user.name)}</h2><p class="mut">${esc(user.email)} · ${esc(user.mobile)}</p><h3>My courses (${mine.length})</h3><div class="grid">${mine.map(x=>card(x,1)).join('')||'<p>No courses yet. Pick one below.</p>'}</div>${locked.length?`<h3>🔒 Locked</h3><div class="grid">${locked.map(x=>card(x)).join('')}</div>`:''}${bundle(own)}`;
+ }else if(page=='course'&&c){
+  app.innerHTML=`<h2>${c.name}</h2><p>${c.who}</p><p class="mut">${c.t.length} topics · ${c.sub} sub-lessons · ${c.qa} Q&A</p>${own[c.id]?`<a class="btn" href="#learn/${c.id}">Open course</a>`:price+`<a class="btn" href="#checkout/${c.id}">Buy course</a>`}<h3 style="margin-top:28px">Syllabus preview</h3><ol>${c.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`;
+ }else if(page=='learn'&&c){
+  if(!own[c.id]){app.innerHTML=`<div class="narrow"><h2>🔒 This course is locked</h2><p>Your account has not bought ${c.name}.</p><a class="btn" href="#checkout/${c.id}">Buy course</a></div>`}
+  else{app.innerHTML=`<p><a href="#profile">← My courses</a></p><h2>${c.name}</h2><p class="mut" id="loadmsg">Loading your course…</p><iframe id="viewer" title="${c.name} course" style="width:100%;height:82vh;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>`;
+   openCourse(c).catch(e=>{const m=$('#loadmsg');if(m)m.textContent='Course load aagala. Refresh pannunga. ('+e.message+')'});}
+ }else if(page=='checkout'&&(c||arg=='all')){
+  const items=(c?[c]:C).filter(x=>!own[x.id]);
+  if(!items.length){location.hash='profile';return}
+  const total=items.length*PRICE;
+  app.innerHTML=`<div class="narrow"><h2>Checkout</h2><p class="test">Test checkout — ippo real payment illa. Money send pannadhinga.</p>
+  <div class="card"><h3>Order summary</h3>${items.map(x=>`<div>${x.name}: <s>₹${WAS}</s> ₹${PRICE}</div>`).join('')}<hr style="width:100%"><div class="price">Total ₹${total}</div><div class="mut">Account: ${esc(user.email)}</div></div>
+  <div class="card" style="margin-top:12px"><h3>Pay by UPI</h3><div style="border:2px dashed var(--line);padding:40px;text-align:center" class="mut">UPI QR varum<br>(test checkout)</div><label for="upi">Your UPI ID (test only, not stored)</label><input id="upi" placeholder="yourname@bank"><p class="msg" role="status"></p>
+  <button class="btn" data-r="ok">Simulate successful payment of ₹${total}</button><button class="btn alt" data-r="fail">Simulate failed payment</button><button class="btn alt" data-r="cancel">Cancel payment</button></div></div>`;
+  const btns=[...app.querySelectorAll('[data-r]')];
+  btns.forEach(b=>b.onclick=async()=>{const m=$('.msg'),r=b.dataset.r;
+   if(r=='fail'){m.textContent='Test payment failed. Nothing was unlocked. You can try again.';return}
+   if(r=='cancel'){m.textContent='Payment cancelled. Nothing was unlocked.';return}
+   btns.forEach(x=>x.disabled=true);m.textContent='Processing test payment…';
+   try{await buy(items.map(x=>x.id));location.hash='profile'}catch(x){m.textContent=why(x);btns.forEach(y=>y.disabled=false)}});
+ }else{
+  app.innerHTML=home(own);
+  if(page=='courses'||page=='faq'){$('#'+page).scrollIntoView();return}
+ }
+ scrollTo(0,0);
+}
+addEventListener('hashchange',render);render();
+</script><script>const LOGO="data:image/jpeg;base64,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";document.querySelectorAll(".brand-logo").forEach(i=>i.src=LOGO);const fv=document.getElementById("favicon");if(fv)fv.href=LOGO;</script></body></html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnora Apps Pvt Ltd — Intelligent Software</title><link rel="icon" id="favicon"><meta property="og:title" content="Learnora Apps Pvt Ltd"><meta name="twitter:card" content="summary">
+<meta name="description" content="Learnora Apps Pvt Ltd builds Agentic AI, .NET/Azure and Android software for real business problems.">
+<style>
+:root{
+  --bg:#05060f; --card:rgba(255,255,255,.045);
+  --line:rgba(167,139,250,.22); --text:#f4f2ff; --muted:#a7a3c7;
+  --violet:#8b5cf6; --purple:#c084fc; --blue:#38bdf8; --teal:#2dd4bf;
+  --glow:0 0 42px rgba(139,92,246,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;line-height:1.6}
+body.loading{overflow:hidden}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(700px 420px at 82% 8%,rgba(139,92,246,.28),transparent 65%),
+  radial-gradient(620px 400px at 8% 38%,rgba(56,189,248,.16),transparent 65%),
+  radial-gradient(720px 460px at 70% 88%,rgba(45,212,191,.12),transparent 65%)}
+main,header,footer{position:relative;z-index:2}
+#loader{position:fixed;inset:0;z-index:100;background:#04050d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .l-logo{font-size:clamp(1.4rem,4vw,2rem);font-weight:800;letter-spacing:.35em;text-transform:uppercase}
+#loader .l-logo span{color:var(--purple)}
+#loadPct{font-size:clamp(3.4rem,12vw,6.5rem);font-weight:900;line-height:1;background:linear-gradient(90deg,var(--blue),var(--purple),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+#loadBarWrap{width:min(340px,72vw);height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+#loadBar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--teal));box-shadow:var(--glow)}
+#loader p{color:var(--muted);letter-spacing:.28em;text-transform:uppercase;font-size:.72rem}
+header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(5,6,15,.72);border-bottom:1px solid var(--line)}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--violet),var(--teal))}
+nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;gap:16px}
+.logo{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:1rem}
+.logo b{color:var(--purple)}
+.logo small{display:block;font-weight:500;letter-spacing:.3em;font-size:.58rem;color:var(--muted)}
+.nav-links{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-block;padding:12px 26px;border-radius:99px;font-weight:700;background:linear-gradient(90deg,var(--violet),#6d28d9);box-shadow:var(--glow);transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)}
+@media(max-width:760px){.nav-links{display:none}}
+section{max-width:1180px;margin:auto;padding:110px 22px}
+.kicker{letter-spacing:.34em;text-transform:uppercase;font-size:.72rem;color:var(--teal);font-weight:700;margin-bottom:16px}
+h1{font-size:clamp(2.7rem,8.2vw,5.6rem);line-height:1.02;font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;font-weight:900;letter-spacing:-.015em;margin-bottom:18px}
+h3{font-size:1.22rem;margin-bottom:10px}
+.grad{background:linear-gradient(90deg,var(--blue),var(--purple),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(1.02rem,2.2vw,1.22rem);max-width:680px}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.hero .lead{margin:26px 0 34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:64px}
+.stat b{font-size:2.1rem;display:block;line-height:1}
+.stat span{color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;backdrop-filter:blur(8px);transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(192,132,252,.55);box-shadow:var(--glow)}
+.card p{color:var(--muted)}
+.icon{font-size:1.9rem;margin-bottom:16px;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags i{font-style:normal;font-size:.75rem;padding:5px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(45,212,191,.4);padding:5px 12px;border-radius:99px;margin-bottom:16px}
+.road{margin-top:48px;border-left:2px solid var(--line);padding-left:34px;display:grid;gap:38px}
+.step{position:relative}
+.step::before{content:"";position:absolute;left:-43px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--violet);box-shadow:var(--glow)}
+.step b{font-size:1.12rem}
+.step p{color:var(--muted);max-width:640px}
+.step .when{color:var(--teal);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:44px}
+.process .num{font-size:3rem;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--violet);line-height:1;margin-bottom:14px}
+.process p{color:var(--muted)}
+.cta{text-align:center;border:1px solid var(--line);border-radius:28px;padding:70px 26px;background:radial-gradient(560px 300px at 50% 0%,rgba(139,92,246,.3),transparent 70%),var(--card);box-shadow:var(--glow)}
+.cta .lead{margin:0 auto 32px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:44px}
+.contact-grid a.card{display:block}
+.contact-grid .big{font-size:1.05rem;font-weight:700;word-break:break-all}
+footer{border-top:1px solid var(--line);padding:34px 22px;text-align:center;color:var(--muted);font-size:.9rem}
+#topBtn{position:fixed;right:20px;bottom:20px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(20,16,45,.85);color:#fff;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+#topBtn.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.zoom{transform:scale(.92)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  #loader{transition:none}
+}
+</style>
+</head>
+<body class="loading">
+
+<div id="loader" aria-hidden="true">
+  <div class="l-logo">Learn<span>ora</span> Apps</div>
+  <div id="loadPct">0%</div>
+  <div id="loadBarWrap"><div id="loadBar"></div></div>
+  <p>Building intelligent software</p>
+</div>
+
+<canvas id="particles"></canvas>
+<div class="aurora"></div>
+
+<header>
+  <nav>
+    <a class="logo" href="#top" style="display:flex;gap:10px;align-items:center"><img class="brand-logo" alt="Learnora Apps logo" style="width:40px;height:40px;border-radius:10px;object-fit:cover"><span>Learn<b>ora</b> Apps<small>Pvt Ltd</small></span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a><a href="#projects">Projects</a>
+      <a href="#goals">Future Goals</a><a href="#process">Process</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn" href="#contact">Start a project</a>
+  </nav>
+  <div id="progress"></div>
+</header>
+
+<main id="top">
+  <section class="hero" data-shape="sphere">
+    <p class="kicker reveal">Learnora Apps Pvt Ltd · Software Company</p>
+    <h1 class="reveal d1">Building intelligent<br>software that <span class="grad">matters.</span></h1>
+    <p class="lead reveal d2">We design and ship Agentic AI products, .NET &amp; Azure backends and Android apps — practical software that solves real business problems, not demos.</p>
+    <div class="hero-cta reveal d3">
+      <a class="btn" href="#projects">See current projects</a>
+      <a class="btn ghost" href="#services">What we build</a>
+    </div>
+    <div class="stats reveal d3">
+      <div class="stat"><b><span class="count" data-to="3">0</span>+</b><span>Products in build</span></div>
+      <div class="stat"><b><span class="count" data-to="19">0</span></b><span>App releases shipped</span></div>
+      <div class="stat"><b><span class="count" data-to="3">0</span></b><span>Languages supported</span></div>
+    </div>
+  </section>
+
+  <section id="services" data-shape="cube">
+    <p class="kicker reveal">Services</p>
+    <h2 class="reveal">AI-first engineering,<br><span class="grad">end to end.</span></h2>
+    <div class="grid">
+      <article class="card reveal"><span class="icon">🤖</span><h3>Agentic AI &amp; RAG</h3>
+        <p>AI agents that read your documents, follow your rules and act — document chatbots, bug-analysis agents and workflow automation with guardrails and human approval.</p>
+        <div class="tags"><i>LangChain</i><i>LangGraph</i><i>RAG</i><i>Vector DB</i></div></article>
+      <article class="card reveal d1"><span class="icon">☁️</span><h3>.NET &amp; Azure Backend</h3>
+        <p>APIs and microservices built to scale — clean architecture, CI/CD pipelines and messaging that keeps systems reliable under load.</p>
+        <div class="tags"><i>.NET Core</i><i>Azure</i><i>Microservices</i><i>RabbitMQ</i></div></article>
+      <article class="card reveal d2"><span class="icon">📱</span><h3>Android Apps</h3>
+        <p>Fast, friendly Android apps with offline-first data, multi-language UI and store-ready releases.</p>
+        <div class="tags"><i>Android</i><i>Firebase</i><i>EN · தமிழ் · हिन्दी</i></div></article>
+      <article class="card reveal d3"><span class="icon">⚙️</span><h3>Business Automation</h3>
+        <p>We remove repetitive manual work — reports, document processing, alerts and integrations between the tools you already use.</p>
+        <div class="tags"><i>Workflows</i><i>Integrations</i><i>Reporting</i></div></article>
+    </div>
+  </section>
+
+  <section id="projects" data-shape="star">
+    <p class="kicker reveal">Current Projects</p>
+    <h2 class="reveal">What we're <span class="grad">building now.</span></h2>
+    <div class="grid">
+      <article class="card reveal"><span class="badge">Android · v19</span><h3>Expense Tracker</h3>
+        <p>Calendar-first expense tracking with daily-limit colour bands, debit SMS by date, backup &amp; restore and English / Tamil / Hindi. Coming soon on app stores.</p>
+        <div class="tags"><i>Android</i><i>Firebase</i><i>Finance</i></div></article>
+      <article class="card reveal d1"><span class="badge">Learning · @learnora.it</span><h3>Learnora AI Courses</h3>
+        <p>Practical AI engineering courses at <a href="https://mangalesh619.github.io/learnora-it/" target="_blank" rel="noopener">Learnora IT</a> — taught topic-by-topic with diagrams, real examples and interview Q&amp;A — AI Engineer, .NET AI Engineer and Forward Deployed Engineer.</p>
+        <div class="tags"><i>AI Engineer</i><i>.NET AI</i><i>FDE</i></div></article>
+      <article class="card reveal d2"><span class="badge">Agentic AI</span><h3>Bug-Fix Agent</h3>
+        <p>An agent that takes a bug number, retrieves project context with RAG, checks it against team rules and suggests a root cause and code fix for engineer review.</p>
+        <div class="tags"><i>RAG</i><i>LangGraph</i><i>Vector DB</i></div></article>
+    </div>
+  </section>
+
+  <section id="goals" data-shape="sphere">
+    <p class="kicker reveal">Future Goals</p>
+    <h2 class="reveal">Where we're <span class="grad">headed.</span></h2>
+    <div class="road">
+      <div class="step reveal"><p class="when">Next</p><b>Launch on app stores</b>
+        <p>Publish Expense Tracker for everyone, with real ads and premium features.</p></div>
+      <div class="step reveal"><p class="when">Then</p><b>More useful apps</b>
+        <p>A small family of focused apps that solve everyday problems for Indian users first.</p></div>
+      <div class="step reveal"><p class="when">Grow</p><b>AI agents for businesses</b>
+        <p>Productised RAG and automation agents that small teams can adopt without a big IT budget.</p></div>
+      <div class="step reveal"><p class="when">Teach</p><b>Learnora learning at scale</b>
+        <p>Grow @learnora.it into a trusted place to learn practical AI engineering in simple language.</p></div>
+      <div class="step reveal"><p class="when">Build</p><b>Build the team</b>
+        <p>Grow from a founder-led studio into a small, senior engineering team.</p></div>
+    </div>
+  </section>
+
+  <section id="process" data-shape="cube">
+    <p class="kicker reveal">Why us · Process</p>
+    <h2 class="reveal">Honest scope.<br><span class="grad">Shipped software.</span></h2>
+    <p class="lead reveal">End-to-end ownership, AI with guardrails, and fixed, honest scope — you always know what is being built and when it ships.</p>
+    <div class="process">
+      <div class="reveal"><div class="num">01</div><h3>Discover</h3><p>We understand the problem, users and constraints before writing code.</p></div>
+      <div class="reveal d1"><div class="num">02</div><h3>Design &amp; Build</h3><p>Working software in short cycles, with demos you can actually try.</p></div>
+      <div class="reveal d2"><div class="num">03</div><h3>Launch &amp; Support</h3><p>Store release, monitoring and steady improvements after launch.</p></div>
+    </div>
+  </section>
+
+  <section data-shape="star">
+    <div class="cta reveal zoom">
+      <p class="kicker">Have an idea?</p>
+      <h2>Let's build it <span class="grad">together.</span></h2>
+      <p class="lead">Tell us the problem. We'll reply with an honest plan, timeline and cost — no pressure.</p>
+      <a class="btn" href="mailto:learnoraappspvtltd@gmail.com">learnoraappspvtltd@gmail.com</a>
+    </div>
+  </section>
+
+  <section id="contact" data-shape="sphere">
+    <p class="kicker reveal">Contact</p>
+    <h2 class="reveal">Talk to <span class="grad">Learnora Apps.</span></h2>
+    <div class="contact-grid">
+      <a class="card reveal" href="mailto:learnoraappspvtltd@gmail.com"><span class="icon">✉️</span>
+        <p>Email us</p><p class="big">learnoraappspvtltd@gmail.com</p></a>
+      <a class="card reveal d1" href="https://www.instagram.com/learnoraapps/" target="_blank" rel="noopener"><span class="icon">📸</span>
+        <p>Instagram</p><p class="big">@learnoraapps</p></a>
+      <a class="card reveal d2" href="https://www.linkedin.com/company/learnoraapps/" target="_blank" rel="noopener"><span class="icon">💼</span><p>LinkedIn</p><p class="big">Learnora Apps Pvt Ltd</p></a>
+    </div>
+  </section>
+</main>
+
+<footer><img class="brand-logo" alt="Learnora Apps logo" style="width:36px;height:36px;border-radius:9px;object-fit:cover;vertical-align:middle"> © 2026 Learnora Apps Pvt Ltd · Building intelligent software that matters.</footer>
+<button id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var loader=document.getElementById("loader"), pct=document.getElementById("loadPct"), bar=document.getElementById("loadBar");
+function finishLoad(){ loader.classList.add("done"); document.body.classList.remove("loading"); startCounters(); }
+if(reduced){ pct.textContent="100%"; bar.style.width="100%"; finishLoad(); }
+else{
+  var p=0;
+  var tick=setInterval(function(){
+    p+=Math.max(1,Math.round((100-p)*0.09)+Math.floor(Math.random()*4));
+    if(p>=100){p=100;clearInterval(tick);setTimeout(finishLoad,220);}
+    pct.textContent=p+"%"; bar.style.width=p+"%";
+  },55);
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.14});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+var counted=false;
+function startCounters(){
+  if(counted)return; counted=true;
+  document.querySelectorAll(".count").forEach(function(el){
+    var to=+el.dataset.to, cur=0;
+    if(reduced){el.textContent=to;return;}
+    var t=setInterval(function(){cur++;el.textContent=cur;if(cur>=to)clearInterval(t);},70);
+  });
+}
+var prog=document.getElementById("progress"), topBtn=document.getElementById("topBtn");
+window.addEventListener("scroll",function(){
+  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+  prog.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+  topBtn.classList.toggle("show",h.scrollTop>600);
+},{passive:true});
+topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});});
+
+/* Particle cloud: sphere / cube / star morph on section scroll */
+var canvas=document.getElementById("particles"), ctx=canvas.getContext("2d");
+var W,H,DPR=Math.min(window.devicePixelRatio||1,1.6);
+function resize(){W=window.innerWidth;H=window.innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+"px";canvas.style.height=H+"px";ctx.setTransform(DPR,0,0,DPR,0,0);}
+resize(); window.addEventListener("resize",resize);
+var N = window.innerWidth<640 ? 420 : 850;
+var pts=[], shape="sphere", mouse={x:-9999,y:-9999};
+function targetFor(kind,i){
+  var t=i/N, a, b, r;
+  if(kind==="cube"){
+    var face=i%6, u=((i*37)%100)/100*2-1, v=((i*61)%100)/100*2-1, s=0.72;
+    if(face===0)return[u,v,-s]; if(face===1)return[u,v,s];
+    if(face===2)return[u,-s,v]; if(face===3)return[u,s,v];
+    if(face===4)return[-s,u,v]; return[s,u,v];
+  }
+  if(kind==="star"){
+    a=t*Math.PI*2; r=0.42+0.5*Math.abs(Math.cos(a*2.5));
+    return[Math.cos(a)*r,Math.sin(a)*r,((i*53)%100)/100*0.5-0.25];
+  }
+  a=Math.acos(1-2*t); b=Math.PI*(1+Math.sqrt(5))*i;
+  return[Math.cos(b)*Math.sin(a),Math.sin(b)*Math.sin(a),Math.cos(a)];
+}
+for(var i=0;i<N;i++){
+  var tg=targetFor("sphere",i);
+  pts.push({x:tg[0],y:tg[1],z:tg[2],tx:tg[0],ty:tg[1],tz:tg[2],
+            c:["#8b5cf6","#c084fc","#38bdf8","#2dd4bf"][i%4], s:1+((i*29)%10)/6});
+}
+function setShape(kind){
+  if(kind===shape)return; shape=kind;
+  for(var i=0;i<N;i++){var tg=targetFor(kind,i);pts[i].tx=tg[0];pts[i].ty=tg[1];pts[i].tz=tg[2];}
+}
+var shapeIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting&&e.target.dataset.shape)setShape(e.target.dataset.shape);});
+},{threshold:.35});
+document.querySelectorAll("[data-shape]").forEach(function(el){shapeIO.observe(el);});
+window.addEventListener("mousemove",function(e){mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
+window.addEventListener("touchmove",function(e){if(e.touches[0]){mouse.x=e.touches[0].clientX;mouse.y=e.touches[0].clientY;}},{passive:true});
+var rot=0, running=true;
+document.addEventListener("visibilitychange",function(){running=!document.hidden;if(running&&!reduced)requestAnimationFrame(frame);});
+function frame(){
+  if(!running)return;
+  ctx.clearRect(0,0,W,H);
+  rot+=0.0032;
+  var cx=W*0.72, cy=H*0.42, R=Math.min(W,H)*0.34;
+  if(W<760){cx=W*0.5;cy=H*0.3;R=Math.min(W,H)*0.3;}
+  var cos=Math.cos(rot), sin=Math.sin(rot), tilt=0.42, ct=Math.cos(tilt), st=Math.sin(tilt);
+  for(var i=0;i<N;i++){
+    var p=pts[i];
+    p.x+=(p.tx-p.x)*0.045; p.y+=(p.ty-p.y)*0.045; p.z+=(p.tz-p.z)*0.045;
+    var x=p.x*cos-p.z*sin, z=p.x*sin+p.z*cos, y=p.y*ct-z*st;
+    var depth=1/(1.9+z*0.55);
+    var sx=cx+x*R*depth*1.55, sy=cy+y*R*depth*1.55;
+    var dx=sx-mouse.x, dy=sy-mouse.y, d2=dx*dx+dy*dy;
+    if(d2<14400){var d=Math.sqrt(d2)||1, push=(120-d)/120*26; sx+=dx/d*push; sy+=dy/d*push;}
+    ctx.globalAlpha=0.28+depth*0.6;
+    ctx.fillStyle=p.c;
+    ctx.beginPath(); ctx.arc(sx,sy,p.s*depth*1.5,0,6.2832); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  if(!reduced)requestAnimationFrame(frame);
+}
+frame();
+})();
+</script>
+<script>const LOGO="data:image/jpeg;base64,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";document.querySelectorAll(".brand-logo").forEach(i=>i.src=LOGO);const fv=document.getElementById("favicon");if(fv)fv.href=LOGO;</script></body>
+</html>
