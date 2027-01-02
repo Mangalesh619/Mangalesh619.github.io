@@ -45,7 +45,7 @@ header a,.brand b{color:var(--navy)}header a{padding:6px 2px}header a:hover{colo
 .btn{border-radius:10px;padding:13px 22px;font-family:inherit;min-height:48px}
 details,form,.narrow,input{border-width:1px}
 .pay{max-width:1000px;margin:auto}.pay h3{margin-top:18px}#qr{display:flex;justify-content:center;margin:12px 0}#qr img{padding:12px;background:#fff;border:1px solid var(--line)}
-@media(max-width:760px){header{gap:8px 16px}.brand{width:100%}.hero .brand-logo{display:none}.hero .btn{width:100%;margin:4px 0}}
+@media(max-width:760px){header{position:static;gap:8px 16px}.brand{width:100%}.hero .brand-logo{display:none}.hero .btn{width:100%;margin:4px 0}}
 </style></head><body>
 <header><a class="brand" href="#home"><img class="brand-logo" alt="Learnora IT logo" decoding="async" style="width:54px;height:54px;border-radius:14px;object-fit:cover"><span><b>Learnora IT</b><small>AI Courses in Simple English</small></span></a><a href="#home">Home</a><a href="#courses">Courses</a><a href="#faq">FAQ</a><span id="nav"></span></header>
 <main id="app"><h1>Learn AI the simple way, step by step.</h1><p>AI Engineer, .NET AI Engineer and Forward Deployed Engineer courses in simple English.</p><noscript>Please turn on JavaScript to use Learnora.</noscript></main>
@@ -187,7 +187,7 @@ async function openCourse(c){
  .topnav{top:70px;background:#fffdf8;border:2px solid #e8dcc4;border-radius:16px;margin:0 0 18px;box-shadow:0 6px 18px rgba(16,27,60,.08);padding:10px 16px}
  .layout{max-width:none;margin:0}
  .centre{padding-top:0}
- @media(max-width:760px){.topnav{top:112px}}`;
+ @media(max-width:760px){.topnav{top:0}.topnav>div:first-child{display:none}}`;
  wrap.appendChild(st);
  const title=document.createElement('div');
  title.innerHTML='<b style="font-size:19px;color:#101b3c">'+esc(c.name)+'</b> <span style="color:#5d6480">· Learnora IT</span>';
@@ -266,4 +266,4 @@ async function render(){
  applyLogo();scrollTo(0,0);
 }
 addEventListener('hashchange',render);render();applyLogo();/*repeat-nav-fix*/document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h==='#courses'||h==='#faq'||h==='#home'){if(location.hash===h){e.preventDefault();render();}}});
-</script></body></html>
+</script><script src="skin.js"></script></body></html>
